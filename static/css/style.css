@@ -1,0 +1,170 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+}
+
+body {
+    /* background-color: rgba(245, 222, 179, 0.408); */
+    font-family: "SN Pro", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.container {
+    flex: 1;
+}
+
+a {
+    text-decoration: none;
+    color: #222222;
+}
+
+.btn {
+    background: linear-gradient(133deg, #d357fe 68%, #00c7fc 100%) !important;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+.btn:hover {
+  transform: scale(1.05) rotate(5deg) translate(0px, -3px) skewX(3deg);
+  box-shadow: 0 12px 15px rgba(0, 0, 0, 0.3);
+  opacity: 1;
+  background: linear-gradient(137deg, #d357fe 45%, #00a3d7 100%) !important;
+  filter: brightness(1.1);
+  background-color: #667eea;
+  color: #ffffff;
+}
+
+/******  Navbar  ******/
+.navbar {
+    height: 5rem;
+    background-color: white;
+}
+#logo {
+    margin-left: 15px;
+    font-weight: 600;
+    scale: 1.35;
+}
+.nav-link {
+    color: #222222 !important;
+}
+/******  Navbar ends  ******/
+
+/* .main-content {
+    display: flex;
+    flex-direction: column;
+    margin: 2rem auto;
+    width: 90vw;
+    padding-bottom: 5rem;
+} */
+ .main-content {
+    margin-bottom: 100px;
+ }
+
+/******  Card  ******/
+.card {
+    border: none;
+    margin-bottom: 2rem;
+}
+.a-card {
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    cursor: pointer;
+}
+.overlay-relative {
+    position: relative !important;
+}
+.overlay-logo {
+    font-weight: 100 !important;
+    scale: calc(0.8);
+    position: absolute;
+    top: 10px;
+    left: 15px;
+}
+
+.card-img-top {
+    border-radius: 1rem;
+    width: 100%;
+    height: 20rem;
+    object-fit: cover;
+    transition: filter 0.3s ease;
+}
+.card:hover .card-img-top {
+    filter: brightness(120%);
+}
+.card-body {
+    padding: 0;
+}
+/******  Ends  ******/
+
+/******  Add-Prop  ******/
+
+
+/* Disabled button */
+/* .disable {
+    pointer-events: none;
+    background-color: #585858 !important;
+    cursor: not-allowed !important;
+    position: absolute;
+    top: 0; left: 0; width: 200%; height: 200%;
+    background: repeating-linear-gradient(
+        -45deg,
+        rgba(0,0,0,0.08) 0px,
+        rgba(0,0,0,0.08) 8px,
+        transparent 8px, 
+        transparent 16px
+    ) !important;
+} */
+
+.add-btn, .del-btn {
+    background-color: crimson;
+    border: 0;
+}
+.edit-btn {
+    border: 0;
+    background-color: #585858;
+}
+.desc *{
+    margin: 5px 0px;
+}
+
+/******  Ends  ******/
+.form-btns {
+    width: 100%;
+}
+.del-btn {
+    width: 100%;
+}
+
+/******  Footer  ******/
+footer {
+    background-color: #bdbdbde1;
+    /* height: 6rem; */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.footer-items {
+    display: flex;
+    height: 1.6rem;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+.footer-items * {
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+}
+.footer-links {
+    color: #222222;
+}
+.fa-brands {
+    font-size: 1.22rem;
+}

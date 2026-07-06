@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Pet Listing · TrustyTails</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <nav class="nav inner-nav">
+    <a class="brand" href="/"><i class="fa-solid fa-paw"></i> TrustyTails</a>
+    <div class="nav-links">
+      <a href="/listings">See listings</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </nav>
+
+  <main class="container form-page">
+    <h2>Add a new pet care listing</h2>
+    <form method="POST" action="/listings" class="form-card">
+      <input name="title" placeholder="Listing title" required />
+      <input name="petType" placeholder="Pet type" required />
+      <input name="breed" placeholder="Breed" />
+      <input name="age" placeholder="Age" />
+      <input name="location" placeholder="Location" required />
+      <input name="image" placeholder="Image URL" />
+      <input name="price" placeholder="Care fee" required />
+      <textarea name="description" placeholder="Describe the stay" required></textarea>
+      <button type="submit" class="btn">Create listing</button>
+    </form>
+  </main>
+</body>
+</html>

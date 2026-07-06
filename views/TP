@@ -1,0 +1,6 @@
+<% if(currUser && currUser._id.equals(property.owner._id)) {%>
+<% } %>
+
+
+<% if(currUser && currUser._id.equals(review.author._id)) { %>
+    <% } %>

@@ -1,0 +1,104 @@
+<% layout("/layouts/boilerplate") -%>
+<div class="row main-content">
+    <div class="mt-2 col-6 offset-3">
+        <h2><%= property.title %></h2>
+        <div class="card">
+            <img src="<%= property.image.url%>" class="card-img-top" alt="listing-image">
+            <div class="card-body desc">
+                <p class="card-text">by <b><%= property.owner ? property.owner.username : 'Unknown' %></b></p>
+
+                <p class="card-text"><%= property.description %></p>
+                <p class="card-text">₹<%= property.price.toLocaleString("en-IN") %> / temporary stay</p>
+                <p class="card-text"><%= property.location %></p>
+                <p class="card-text"><strong>Pet type:</strong> <%= property.petType %></p>
+                <% if(property.breed) { %>
+                    <p class="card-text"><strong>Breed:</strong> <%= property.breed %></p>
+                <% } %>
+                <% if(property.age) { %>
+                    <p class="card-text"><strong>Age:</strong> <%= property.age %></p>
+                <% } %>
+            </div>
+            
+            <% if(currUser && property.owner && currUser._id.equals(property.owner._id)) {%>
+            <div class="card-body mt-2">
+                <div class="row form-btns">
+                    <a href="/listings/<%= property._id %>/edit" class="btn btn-primary edit-btn col-5 offset-1">Edit listing</a>
+                    <form method="post" class="col-6" action="/listings/<%=property._id%>/delete?_method=DELETE">
+                        <button type="submit" class="btn btn-primary del-btn">Delete</button>
+                    </form>
+                </div>
+            </div>
+            <% } %>
+
+        </div>
+    </div>
+
+    <!-- Review form -->
+    <% if(currUser) { %>
+    <div class="mt-2 col-6 offset-3">
+        <h2>Leave a review:</h2>
+        <form method="post" novalidate class="new-form needs-validation" action="/listings/<%= property._id %>/reviews">
+            <!-- <label for="rating" class="form-label">Rating:</label> -->
+            <!-- <input type="range" class="form-range" min="0" max="5" id="rating" name="review[rating]"> -->
+                <fieldset class="starability-slot">
+                <legend>Rating:</legend>
+                <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked aria-label="No rating." />
+
+                <input type="radio" id="rate1" name="review[rating]" value="1" />
+                <label for="rate1">1 star.</label>
+
+                <input type="radio" id="rate2" name="review[rating]" value="2" />
+                <label for="rate2">2 stars.</label>
+
+                <input type="radio" id="rate3" name="review[rating]" value="3" />
+                <label for="rate3">3 stars.</label>
+
+                <input type="radio" id="rate4" name="review[rating]" value="4" />
+                <label for="rate4">4 stars.</label>
+
+                <input type="radio" id="rate5" name="review[rating]" value="5" />
+                <label for="rate5">5 stars.</label>
+
+                <span class="starability-focus-ring"></span>
+            </fieldset>
+
+<!-- WTF -->
+
+            <div class="mb-3">
+                <label for="comment" class="form-label">Feedback:</label>
+                <textarea class="form-control" id="comment" rows="5" cols="20" name="review[comment]" required></textarea>
+                <div class="invalid-feedback">
+                    Comment is required!
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary del-btn">Submit!</button>
+        </form>
+    </div>
+    <% } %>
+
+    <!-- Displaying reviews: show HR only if there are reviews -->
+    <% if(property.reviews.length) { %>
+        <hr class="reviews-hr">
+        <div class="mt-2 col-8 offset-2">
+            <div class="reviews-grid">
+                <% for(let review of property.reviews) { %>
+                    <div class="review-card card">
+                        <div class="card-body">
+                            <h5 class="card-title"><%= review.author.username %></h5>
+                            <p class="starability-result" data-rating="<%= review.rating %>"></p>
+                            <p class="card-text"><%= review.comment %></p>
+                            <% if(currUser && currUser._id.equals(review.author._id)) { %>
+                                <form method="POST" action="/listings/<%= property._id %>/reviews/<%= review._id %>?_method=DELETE">
+                                    <button type="submit" class="btn btn-danger del-btn">
+                                        Delete!
+                                    </button>
+                                </form>
+                            <% } %>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    <% } %>
+</div>

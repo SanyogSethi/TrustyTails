@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrustyTails</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <a class="brand" href="/"><i class="fa-solid fa-paw"></i> TrustyTails</a>
+      <div class="nav-links">
+        <a href="/listings">Find a sitter</a>
+        <% if (currentUser) { %>
+          <a href="/listings/new">Add a pet listing</a>
+          <a href="/logout">Logout</a>
+        <% } else { %>
+          <a href="/login">Login</a>
+          <a href="/signup">Sign up</a>
+        <% } %>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <h1>Trusted temporary care for every tail.</h1>
+      <p>Find a loving temporary home for your pet while you travel, work, or move.</p>
+      <a class="btn" href="/listings">Browse pet listings</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section-title">
+      <h2>Featured pet stays</h2>
+      <p>Comfort, care, and companionship for your furry family member.</p>
+    </section>
+    <div class="grid">
+      <% listings.forEach(listing => { %>
+        <article class="card">
+          <img src="<%= listing.image || 'https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80' %>" alt="<%= listing.title %>" />
+          <div class="card-body">
+            <h3><%= listing.title %></h3>
+            <p><%= listing.petType %> · <%= listing.breed %></p>
+            <p><%= listing.location %></p>
+            <a href="/listings/<%= listing._id %>" class="btn small">View details</a>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </main>
+</body>
+</html>

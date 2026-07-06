@@ -1,0 +1,68 @@
+    <% layout("/layouts/boilerplate") -%>
+    <div class="row">
+        <div class="col-8 offset-2">
+            <h3>Edit your listing</h3>
+            <!-- <div class="mb-3">
+                <label for="image" class="form-label">Image:</label>
+                <input class="form-control" type="text" name="image" value="<%= property.image %>">
+            </div> -->
+            <form class="new-form" method="post" action="/listings/<%=property._id%>/edit/?_method=PUT" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label for="title" class="form-label">Title:</label>
+                <input class="form-control" type="text" name="title" value="<%= property.title %>">
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">Description:</label>
+                <input class="form-control" type="text" name="description" value="<%= property.description%>">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Original image:</label>
+                <div>
+                  <img class="img-thumbnail" src="<%= ogImage %>" style="max-width:100%; height:auto;">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="image" class="form-label">Replace image (optional):</label>
+                <input class="form-control" type="file" name="image">
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location:</label>
+                        <input class="form-control" type="text" name="location" value="<%= property.location%>">
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="petType" class="form-label">Pet type:</label>
+                        <input class="form-control" type="text" name="petType" value="<%= property.petType || ''%>">
+                    </div>
+                    <div class="mb-3">
+                        <label for="breed" class="form-label">Breed:</label>
+                        <input class="form-control" type="text" name="breed" value="<%= property.breed || ''%>">
+                    </div>
+                    <div class="mb-3">
+                        <label for="age" class="form-label">Age:</label>
+                        <input class="form-control" type="text" name="age" value="<%= property.age || ''%>">
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="price" class="form-label">Price:</label>
+                <input class="form-control" type="text" name="price" value="<%= property.price%>">
+            </div>
+
+            <div class="d-flex justify-content-center">
+                <button type="submit" class="btn btn-primary add-btn mb-3">Submit!</button>
+            </div>
+
+            </form>
+        </div>
+    </div>
+    
